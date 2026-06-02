@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Pichinette - Fête Forêt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PAGE 0 : Galerie Photo -->
+  <div class="page active" id="page0">
+    <img src="logo_la_fete.png" alt="Logo Fête" id="logoPage0">
+    <div class="photo-gallery">
+      <img src="Photo1.png" alt="Photo1">
+      <img src="Photo2.png" alt="Photo2">
+      <img src="Photo3.png" alt="Photo3">
+    </div>
+    <button class="nextBtn" onclick="goTo('accueil')">Suivant →</button>
+  </div>
+
+  <!-- ACCUEIL -->
+  <div class="page" id="accueil">
+    <div class="logo-zone">
+      <img id="logo" src="logo_la_fete.png" alt="Logo Fête Forêt">
+      <h1 id="titreJeu">Pichinette</h1>
+      <p class="regle-jeu">Bienvenue dans l'univers de la Fête Forêt</p>
+    </div>
+    <div class="accueil-buttons">
+      <button onclick="goTo('modeJeux')">Mode de jeu +</button>
+      <button onclick="openPDF()">Règles</button>
+      <button onclick="startTournament()">Tournois</button>
+    </div>
+  </div>
+
+  <!-- MODE DE JEUX + -->
+  <div class="page" id="modeJeux">
+    <h3>Mode de jeu +</h3>
+    <div class="mode-buttons">
+      <button onclick="goTo('selectionEquipes')">Pichinette +</button>
+    </div>
+    <button class="backBtn" onclick="goTo('accueil')">←</button>
+  </div>
+
+  <!-- SELECTION EQUIPES (PICHINETTE +) -->
+  <div class="page" id="selectionEquipes">
+    <button class="backBtn" onclick="leaveMatchSelection()">←</button>
+    <h3>Pichinette +</h3>
+    <p class="instruction">Les deux joueurs doivent choisir une équipe différente :</p>
+    
+    <div class="selection-container">
+      <div class="player-select">
+        <h4>Joueur 1</h4>
+        <div class="flag-grid" id="flagsJ1">
+          <div class="flag-btn" onclick="selectTeam(1, 'argentine')"><img src="argentine.png" alt="Argentine"><span>Argentine</span></div>
+          <div class="flag-btn" onclick="selectTeam(1, 'portugal')"><img src="portugal.png" alt="Portugal"><span>Portugal</span></div>
+          <div class="flag-btn" onclick="selectTeam(1, 'france')"><img src="france.png" alt="France"><span>France</span></div>
+          <div class="flag-btn" onclick="selectTeam(1, 'bresil')"><img src="bresil.png" alt="Brésil"><span>Brésil</span></div>
+        </div>
+        <div class="selected-team-text" id="textJ1">Aucune équipe sélectionnée</div>
+      </div>
+
+      <div class="player-select">
+        <h4>Joueur 2</h4>
+        <div class="flag-grid" id="flagsJ2">
+          <div class="flag-btn" onclick="selectTeam(2, 'argentine')"><img src="argentine.png" alt="Argentine"><span>Argentine</span></div>
+          <div class="flag-btn" onclick="selectTeam(2, 'portugal')"><img src="portugal.png" alt="Portugal"><span>Portugal</span></div>
+          <div class="flag-btn" onclick="selectTeam(2, 'france')"><img src="france.png" alt="France"><span>France</span></div>
+          <div class="flag-btn" onclick="selectTeam(2, 'bresil')"><img src="bresil.png" alt="Brésil"><span>Brésil</span></div>
+        </div>
+        <div class="selected-team-text" id="textJ2">Aucune équipe sélectionnée</div>
+      </div>
+    </div>
+
+    <button id="startMatchBtn" class="action-btn" onclick="startMatch()" disabled>Commencer le match</button>
+  </div>
+
+  <!-- PICHINETTE + : LE MATCH (STADE) -->
+  <div class="page" id="matchFoot">
+    <button class="backBtn" onclick="leaveMatch()">←</button>
+    
+    <div class="timer-box">
+      <span id="timerDisplay">03:00</span>
+    </div>
+
+    <div class="match-board">
+      <!-- Équipe 1 -->
+      <div class="match-team-box" id="boxMatchJ1">
+        <h2 id="nameMatchJ1">Équipe 1</h2>
+        <div class="match-score" id="scoreMatchJ1">0</div>
+        <button class="btn-goal" onclick="goal(1)">BUT !</button>
+        <button class="btn-bonus" id="bonusJ1" onclick="useBonus(1)">🔴 Carton Rouge (Rejouer x2)</button>
+      </div>
+
+      <div class="vs-text">VS</div>
+
+      <!-- Équipe 2 -->
+      <div class="match-team-box" id="boxMatchJ2">
+        <h2 id="nameMatchJ2">Équipe 2</h2>
+        <div class="match-score" id="scoreMatchJ2">0</div>
+        <button class="btn-goal" onclick="goal(2)">BUT !</button>
+        <button class="btn-bonus" id="bonusJ2" onclick="useBonus(2)">🔴 Carton Rouge (Rejouer x2)</button>
+      </div>
+    </div>
+    
+    <div id="matchEndMsg"></div>
+  </div>
+
+  <!-- TOURNOI -->
+  <div class="page" id="tournament">
+    <h3>Tournoi</h3>
+    <div id="tournamentBracket" class="tournament-container"></div>
+    <button class="backBtn" onclick="goTo('accueil')">←</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
